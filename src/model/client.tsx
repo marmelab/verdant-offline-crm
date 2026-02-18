@@ -10,7 +10,14 @@ export const client = new Client({
   sync: cliSync("test", { port: 3000 }),
 });
 
-const { Provider: BaseProvider, useAllContacts } = createHooks();
+const {
+  Provider: BaseProvider,
+  useClient,
+  useAllContacts,
+  useContact,
+  useAllCompanies,
+  useCompany,
+} = createHooks();
 
 export const VerdantProvider = ({
   children,
@@ -23,4 +30,4 @@ export const VerdantProvider = ({
   );
 };
 
-export { useAllContacts };
+export { useClient, useAllContacts, useContact, useAllCompanies, useCompany };

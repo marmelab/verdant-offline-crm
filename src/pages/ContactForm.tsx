@@ -1,7 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { contactStorage, companyStorage } from "@/lib/storage";
-import type { Company } from "@/types";
 import {
   Card,
   CardContent,
@@ -13,41 +11,31 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft } from "lucide-react";
+import { useAllCompanies, useClient, useContact } from "@/model/client.tsx";
 
 export function ContactForm() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const [companies] = useState<Company[]>(() => companyStorage.list());
   const isEdit = id !== "new";
 
+  const client = useClient();
+  const companies = useAllCompanies();
+  const contact = useContact(id || "");
+
   const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-    companyId: "",
+    firstName: contact?.get("firstName") || "",
+    lastName: contact?.get("lastName") || "",
+    email: contact?.get("email") || "",
+    phone: contact?.get("phone") || "",
+    companyId: contact?.get("companyId") || "",
   });
 
-  useEffect(() => {
-    if (isEdit && id) {
-      const contact = contactStorage.get(id);
-      if (contact) {
-        setFormData({
-          firstName: contact.firstName,
-          lastName: contact.lastName,
-          email: contact.email,
-          phone: contact.phone || "",
-          companyId: contact.companyId || "",
-        });
-      }
-    }
-  }, [id, isEdit]);
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (isEdit && id) {
-      contactStorage.update(id, {
+    if (isEdit) {
+      if (!contact) throw new Error("Contact not found");
+      contact.update({
         firstName: formData.firstName,
         lastName: formData.lastName,
         email: formData.email,
@@ -56,14 +44,14 @@ export function ContactForm() {
       });
       navigate(`/contacts/${id}`);
     } else {
-      const newContact = contactStorage.create({
+      const newContact = await client.contacts.put({
         firstName: formData.firstName,
         lastName: formData.lastName,
         email: formData.email,
         phone: formData.phone || undefined,
         companyId: formData.companyId || undefined,
       });
-      navigate(`/contacts/${newContact.id}`);
+      navigate(`/contacts/${newContact.get("id")}`);
     }
   };
 
@@ -155,8 +143,8 @@ export function ContactForm() {
               >
                 <option value="">Aucune entreprise</option>
                 {companies.map((company) => (
-                  <option key={company.id} value={company.id}>
-                    {company.name}
+                  <option key={company.get("id")} value={company.get("id")}>
+                    {company.get("name")}
                   </option>
                 ))}
               </select>
