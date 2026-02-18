@@ -9,6 +9,8 @@ export const client = new Client({
   migrations,
   sync: cliSync("test", { port: 3000 }),
 });
+client.sync.setMode("realtime");
+client.sync.start();
 
 const {
   Provider: BaseProvider,
