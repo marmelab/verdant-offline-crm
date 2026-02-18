@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { contactStorage, companyStorage, noteStorage } from "@/lib/storage";
 import {
   Card,
   CardContent,
@@ -9,11 +8,16 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Users, Building2, FileText, ArrowRight } from "lucide-react";
+import {
+  useAllCompanies,
+  useAllContacts,
+  useAllNotes,
+} from "@/model/client.tsx";
 
 export function Home() {
-  const contactCount = contactStorage.list().length;
-  const companyCount = companyStorage.list().length;
-  const noteCount = noteStorage.list().length;
+  const contactCount = useAllContacts().length;
+  const companyCount = useAllCompanies().length;
+  const noteCount = useAllNotes().length;
 
   const stats = [
     {

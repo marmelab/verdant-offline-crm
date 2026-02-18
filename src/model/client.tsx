@@ -17,6 +17,7 @@ const {
   useContact,
   useAllCompanies,
   useCompany,
+  useAllNotes,
 } = createHooks();
 
 export const VerdantProvider = ({
@@ -30,4 +31,11 @@ export const VerdantProvider = ({
   );
 };
 
-export { useClient, useAllContacts, useContact, useAllCompanies, useCompany };
+export {
+  useClient,
+  useAllContacts,
+  useContact,
+  useAllCompanies,
+  useCompany,
+  useAllNotes,
+};
