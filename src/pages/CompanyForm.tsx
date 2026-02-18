@@ -1,6 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { companyStorage } from "@/lib/storage";
 import {
   Card,
   CardContent,
@@ -13,48 +12,39 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft } from "lucide-react";
+import { useClient, useCompany } from "@/model/client.tsx";
 
 export function CompanyForm() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const isEdit = !!id;
 
+  const client = useClient();
+  const company = useCompany(id || "");
   const [formData, setFormData] = useState({
-    name: "",
-    industry: "",
-    address: "",
+    name: company?.get("name") || "",
+    industry: company?.get("industry") || "",
+    address: company?.get("address") || "",
   });
 
-  useEffect(() => {
-    if (isEdit && id) {
-      const company = companyStorage.get(id);
-      if (company) {
-        setFormData({
-          name: company.name,
-          industry: company.industry || "",
-          address: company.address || "",
-        });
-      }
-    }
-  }, [id, isEdit]);
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (isEdit && id) {
-      companyStorage.update(id, {
+    if (isEdit) {
+      if (!company) throw new Error("Contact not found");
+      company.update({
         name: formData.name,
         industry: formData.industry || undefined,
         address: formData.address || undefined,
       });
       navigate(`/companies/${id}`);
     } else {
-      const newCompany = companyStorage.create({
+      const newCompany = await client.companies.put({
         name: formData.name,
         industry: formData.industry || undefined,
         address: formData.address || undefined,
       });
-      navigate(`/companies/${newCompany.id}`);
+      navigate(`/companies/${newCompany.get("id")}`);
     }
   };
 
