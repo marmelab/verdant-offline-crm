@@ -273,4 +273,12 @@ export type NoteSnapshot = {
 
 /** Index filters for Note **/
 
-export type NoteFilter = never;
+export interface NoteTargetCompoundFilter {
+  where: "target";
+  match: {
+    targetType: string;
+    targetId?: string;
+  };
+  order?: "asc" | "desc";
+}
+export type NoteFilter = NoteTargetCompoundFilter;

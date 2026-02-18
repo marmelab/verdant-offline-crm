@@ -1,6 +1,4 @@
 import { useState } from "react";
-import type { Note } from "@/types";
-import { noteStorage } from "@/lib/storage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,42 +11,40 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Plus, Trash2 } from "lucide-react";
+import { useAllNotes, useClient } from "@/model/client.tsx";
 
 interface NoteListProps {
   targetType: "contact" | "company";
   targetId: string;
-  onUpdate?: () => void;
 }
 
-export function NoteList({ targetType, targetId, onUpdate }: NoteListProps) {
-  const [notes, setNotes] = useState<Note[]>(() =>
-    noteStorage.getByTarget(targetType, targetId),
-  );
+export function NoteList({ targetType, targetId }: NoteListProps) {
+  const client = useClient();
+  const notes = useAllNotes({
+    index: {
+      where: "target",
+      match: { targetType, targetId },
+    },
+  });
+
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [newNoteContent, setNewNoteContent] = useState("");
 
-  const refreshNotes = () => {
-    setNotes(noteStorage.getByTarget(targetType, targetId));
-    onUpdate?.();
-  };
-
-  const handleAddNote = () => {
+  const handleAddNote = async () => {
     if (newNoteContent.trim()) {
-      noteStorage.create({
+      await client.notes.put({
         targetType,
         targetId,
         content: newNoteContent.trim(),
       });
       setNewNoteContent("");
       setIsDialogOpen(false);
-      refreshNotes();
     }
   };
 
-  const handleDeleteNote = (noteId: string) => {
+  const handleDeleteNote = async (noteId: string) => {
     if (confirm("Êtes-vous sûr de vouloir supprimer cette note ?")) {
-      noteStorage.delete(noteId);
-      refreshNotes();
+      await client.notes.delete(noteId);
     }
   };
 
@@ -105,23 +101,25 @@ export function NoteList({ targetType, targetId, onUpdate }: NoteListProps) {
           <div className="space-y-4">
             {notes.map((note) => (
               <div
-                key={note.id}
+                key={note.get("id")}
                 className="border rounded-lg p-4 hover:bg-accent/50 transition-colors"
               >
                 <div className="flex justify-between items-start mb-2">
                   <span className="text-xs text-muted-foreground">
-                    {formatDate(note.createdAt)}
+                    {formatDate(note.get("createdAt"))}
                   </span>
                   <Button
                     variant="ghost"
                     size="icon"
                     className="h-6 w-6 -mt-1"
-                    onClick={() => handleDeleteNote(note.id)}
+                    onClick={() => handleDeleteNote(note.get("id"))}
                   >
                     <Trash2 className="h-3 w-3" />
                   </Button>
                 </div>
-                <p className="text-sm whitespace-pre-wrap">{note.content}</p>
+                <p className="text-sm whitespace-pre-wrap">
+                  {note.get("content")}
+                </p>
               </div>
             ))}
           </div>

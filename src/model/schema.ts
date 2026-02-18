@@ -4,7 +4,7 @@ import { companies } from "./companies.ts";
 import { notes } from "./notes.ts";
 
 export const schema = verdantSchema({
-  version: 2,
+  version: 3,
   collections: {
     companies,
     contacts,

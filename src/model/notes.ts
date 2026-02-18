@@ -13,4 +13,9 @@ export const notes = collection({
       default: () => new Date().toISOString(),
     }),
   },
+  compounds: {
+    target: {
+      of: ["targetType", "targetId"],
+    },
+  },
 });
