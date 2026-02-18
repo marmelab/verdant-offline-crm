@@ -39,8 +39,8 @@ export function ContactForm() {
         firstName: formData.firstName,
         lastName: formData.lastName,
         email: formData.email,
-        phone: formData.phone || undefined,
-        companyId: formData.companyId || undefined,
+        phone: formData.phone || null,
+        companyId: formData.companyId || null,
       });
       navigate(`/contacts/${id}`);
     } else {
@@ -48,8 +48,8 @@ export function ContactForm() {
         firstName: formData.firstName,
         lastName: formData.lastName,
         email: formData.email,
-        phone: formData.phone || undefined,
-        companyId: formData.companyId || undefined,
+        phone: formData.phone || null,
+        companyId: formData.companyId || null,
       });
       navigate(`/contacts/${newContact.get("id")}`);
     }

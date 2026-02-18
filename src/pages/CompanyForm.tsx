@@ -34,15 +34,15 @@ export function CompanyForm() {
       if (!company) throw new Error("Contact not found");
       company.update({
         name: formData.name,
-        industry: formData.industry || undefined,
-        address: formData.address || undefined,
+        industry: formData.industry || null,
+        address: formData.address || null,
       });
       navigate(`/companies/${id}`);
     } else {
       const newCompany = await client.companies.put({
         name: formData.name,
-        industry: formData.industry || undefined,
-        address: formData.address || undefined,
+        industry: formData.industry || null,
+        address: formData.address || null,
       });
       navigate(`/companies/${newCompany.get("id")}`);
     }
