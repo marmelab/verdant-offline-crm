@@ -4,6 +4,9 @@ dist-ssr
 *.local
 *.tsbuildinfo
 
+# Verdant
+verdant-dbs/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
