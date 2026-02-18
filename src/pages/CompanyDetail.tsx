@@ -19,12 +19,14 @@ import {
   Phone,
   Users,
 } from "lucide-react";
-import { useAllContacts, useCompany } from "@/model/client.tsx";
+import { useAllContacts, useCompany, useWatch } from "@/model/client.tsx";
+import { Contact } from "@/model/verdant";
 
 export function CompanyDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const company = useCompany(id || "");
+  const companyEntity = useCompany(id || "");
+  const company = useWatch(companyEntity);
   const contacts = useAllContacts({
     index: {
       where: "companyId",
@@ -35,9 +37,9 @@ export function CompanyDetail() {
   const handleDelete = () => {
     if (
       company &&
-      confirm(`Êtes-vous sûr de vouloir supprimer ${company.get("name")} ?`)
+      confirm(`Êtes-vous sûr de vouloir supprimer ${company.name} ?`)
     ) {
-      companyStorage.delete(company.get("id"));
+      companyStorage.delete(company.id);
       navigate("/companies");
     }
   };
@@ -71,7 +73,7 @@ export function CompanyDetail() {
         </Button>
         <div className="flex gap-2">
           <Button variant="outline" asChild>
-            <Link to={`/companies/${company.get("id")}/edit`}>
+            <Link to={`/companies/${company.id}/edit`}>
               <Edit className="h-4 w-4 mr-2" />
               Modifier
             </Link>
@@ -90,10 +92,10 @@ export function CompanyDetail() {
               <Building2 className="h-8 w-8 text-primary" />
             </div>
             <div className="flex-1">
-              <CardTitle className="text-3xl">{company.get("name")}</CardTitle>
-              {company.get("industry") && (
+              <CardTitle className="text-3xl">{company.name}</CardTitle>
+              {company.industry && (
                 <CardDescription className="text-base mt-1">
-                  {company.get("industry")}
+                  {company.industry}
                 </CardDescription>
               )}
             </div>
@@ -101,15 +103,15 @@ export function CompanyDetail() {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-4">
-            {company.get("address") && (
+            {company.address && (
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-muted-foreground" />
-                <span>{company.get("address")}</span>
+                <span>{company.address}</span>
               </div>
             )}
             <div className="text-sm text-muted-foreground">
               Créée le{" "}
-              {new Date(company.get("createdAt")).toLocaleDateString("fr-FR", {
+              {new Date(company.createdAt).toLocaleDateString("fr-FR", {
                 year: "numeric",
                 month: "long",
                 day: "numeric",
@@ -134,34 +136,45 @@ export function CompanyDetail() {
           ) : (
             <div className="space-y-3">
               {contacts.map((contact) => (
-                <Link
-                  key={contact.get("id")}
-                  to={`/contacts/${contact.get("id")}`}
-                  className="block rounded-lg border p-4 hover:bg-accent/50 transition-colors"
-                >
-                  <div className="font-medium">
-                    {contact.get("firstName")} {contact.get("lastName")}
-                  </div>
-                  <div className="mt-2 space-y-1">
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <Mail className="h-3 w-3" />
-                      {contact.get("email")}
-                    </div>
-                    {contact.get("phone") && (
-                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <Phone className="h-3 w-3" />
-                        {contact.get("phone")}
-                      </div>
-                    )}
-                  </div>
-                </Link>
+                <CompanyContact key={contact.get("id")} contact={contact} />
               ))}
             </div>
           )}
         </CardContent>
       </Card>
 
-      <NoteList targetType="company" targetId={company.get("id")} />
+      <NoteList targetType="company" targetId={company.id} />
     </div>
   );
 }
+
+export const CompanyContact = ({
+  contact: contactEntity,
+}: {
+  contact: Contact;
+}) => {
+  const { id, firstName, lastName, email, phone } = useWatch(contactEntity);
+
+  return (
+    <Link
+      to={`/contacts/${id}`}
+      className="block rounded-lg border p-4 hover:bg-accent/50 transition-colors"
+    >
+      <div className="font-medium">
+        {firstName} {lastName}
+      </div>
+      <div className="mt-2 space-y-1">
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Mail className="h-3 w-3" />
+          {email}
+        </div>
+        {phone && (
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Phone className="h-3 w-3" />
+            {phone}
+          </div>
+        )}
+      </div>
+    </Link>
+  );
+};

@@ -9,22 +9,24 @@ import {
 import { Button } from "@/components/ui/button";
 import { NoteList } from "@/components/NoteList";
 import { Mail, Phone, Building2, ArrowLeft, Edit, Trash2 } from "lucide-react";
-import { useCompany, useContact } from "@/model/client.tsx";
+import { useCompany, useContact, useWatch } from "@/model/client.tsx";
 
 export function ContactDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const contact = useContact(id || "");
-  const company = useCompany(contact?.get("companyId") || "");
+  const contactEntity = useContact(id || "");
+  const contact = useWatch(contactEntity);
+  const companyEntity = useCompany(contact?.companyId || "");
+  const company = useWatch(companyEntity);
 
   const handleDelete = () => {
     if (
       contact &&
       confirm(
-        `Êtes-vous sûr de vouloir supprimer ${contact.get("firstName")} ${contact.get("lastName")} ?`,
+        `Êtes-vous sûr de vouloir supprimer ${contact.firstName} ${contact.lastName} ?`,
       )
     ) {
-      contact.deleteSelf();
+      contactEntity?.deleteSelf();
       navigate("/contacts");
     }
   };
@@ -58,7 +60,7 @@ export function ContactDetail() {
         </Button>
         <div className="flex gap-2">
           <Button variant="outline" asChild>
-            <Link to={`/contacts/${contact.get("id")}/edit`}>
+            <Link to={`/contacts/${contact.id}/edit`}>
               <Edit className="h-4 w-4 mr-2" />
               Modifier
             </Link>
@@ -73,16 +75,13 @@ export function ContactDetail() {
       <Card>
         <CardHeader>
           <CardTitle className="text-3xl">
-            {contact.get("firstName")} {contact.get("lastName")}
+            {contact.firstName} {contact.lastName}
           </CardTitle>
           {company && (
             <CardDescription className="flex items-center gap-2 text-base">
               <Building2 className="h-4 w-4" />
-              <Link
-                to={`/companies/${company.get("id")}`}
-                className="hover:underline"
-              >
-                {company.get("name")}
+              <Link to={`/companies/${company.id}`} className="hover:underline">
+                {company.name}
               </Link>
             </CardDescription>
           )}
@@ -93,27 +92,27 @@ export function ContactDetail() {
               <div className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-muted-foreground" />
                 <a
-                  href={`mailto:${contact.get("email")}`}
+                  href={`mailto:${contact.email}`}
                   className="text-primary hover:underline"
                 >
-                  {contact.get("email")}
+                  {contact.email}
                 </a>
               </div>
-              {contact.get("phone") && (
+              {contact.phone && (
                 <div className="flex items-center gap-2">
                   <Phone className="h-4 w-4 text-muted-foreground" />
                   <a
-                    href={`tel:${contact.get("phone")}`}
+                    href={`tel:${contact.phone}`}
                     className="text-primary hover:underline"
                   >
-                    {contact.get("phone")}
+                    {contact.phone}
                   </a>
                 </div>
               )}
             </div>
             <div className="text-sm text-muted-foreground">
               Créé le{" "}
-              {new Date(contact.get("createdAt")).toLocaleDateString("fr-FR", {
+              {new Date(contact.createdAt).toLocaleDateString("fr-FR", {
                 year: "numeric",
                 month: "long",
                 day: "numeric",
@@ -123,7 +122,7 @@ export function ContactDetail() {
         </CardContent>
       </Card>
 
-      <NoteList targetType="contact" targetId={contact.get("id")} />
+      <NoteList targetType="contact" targetId={contact.id} />
     </div>
   );
 }

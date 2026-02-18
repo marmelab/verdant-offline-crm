@@ -20,6 +20,7 @@ const {
   useAllCompanies,
   useCompany,
   useAllNotes,
+  useWatch,
 } = createHooks();
 
 export const VerdantProvider = ({
@@ -40,4 +41,5 @@ export {
   useAllCompanies,
   useCompany,
   useAllNotes,
+  useWatch,
 };

@@ -10,7 +10,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Plus, Mail, Phone, Building2, Search } from "lucide-react";
-import { useAllCompanies, useAllContacts } from "@/model/client.tsx";
+import {
+  useAllCompanies,
+  useAllContacts,
+  useCompany,
+  useWatch,
+} from "@/model/client.tsx";
+import { Company, Contact } from "@/model/verdant";
 
 export function Contacts() {
   const contacts = useAllContacts();
@@ -38,12 +44,6 @@ export function Contacts() {
       return matchesSearch && matchesCompany;
     });
   }, [contacts, searchTerm, filterCompanyId]);
-
-  const getCompanyName = (companyId?: string | null) => {
-    if (!companyId) return null;
-    const company = companies.find((c) => c.get("id") === companyId);
-    return company?.get("name");
-  };
 
   return (
     <div className="space-y-6">
@@ -79,9 +79,7 @@ export function Contacts() {
         >
           <option value="">Toutes les entreprises</option>
           {companies.map((company) => (
-            <option key={company.get("id")} value={company.get("id")}>
-              {company.get("name")}
-            </option>
+            <CompanyOption key={company.get("id")} company={company} />
           ))}
         </select>
       </div>
@@ -93,33 +91,7 @@ export function Contacts() {
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {filteredContacts.map((contact) => (
-          <Link key={contact.get("id")} to={`/contacts/${contact.get("id")}`}>
-            <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full">
-              <CardHeader>
-                <CardTitle className="text-xl">
-                  {contact.get("firstName")} {contact.get("lastName")}
-                </CardTitle>
-                {contact.get("companyId") && (
-                  <CardDescription className="flex items-center gap-1">
-                    <Building2 className="h-3 w-3" />
-                    {getCompanyName(contact.get("companyId"))}
-                  </CardDescription>
-                )}
-              </CardHeader>
-              <CardContent className="space-y-2">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Mail className="h-4 w-4" />
-                  <span className="truncate">{contact.get("email")}</span>
-                </div>
-                {contact.get("phone") && (
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Phone className="h-4 w-4" />
-                    <span>{contact.get("phone")}</span>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </Link>
+          <ContactCard key={contact.get("id")} contact={contact} />
         ))}
       </div>
 
@@ -133,3 +105,57 @@ export function Contacts() {
     </div>
   );
 }
+
+export const ContactCard = ({
+  contact: contactEntity,
+}: {
+  contact: Contact;
+}) => {
+  const { id, firstName, lastName, companyId, email, phone } =
+    useWatch(contactEntity);
+
+  return (
+    <Link to={`/contacts/${id}`}>
+      <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full">
+        <CardHeader>
+          <CardTitle className="text-xl">
+            {firstName} {lastName}
+          </CardTitle>
+          {companyId && (
+            <CardDescription className="flex items-center gap-1">
+              <Building2 className="h-3 w-3" />
+              <CompanyName companyId={companyId} />
+            </CardDescription>
+          )}
+        </CardHeader>
+        <CardContent className="space-y-2">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Mail className="h-4 w-4" />
+            <span className="truncate">{email}</span>
+          </div>
+          {phone && (
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Phone className="h-4 w-4" />
+              <span>{phone}</span>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </Link>
+  );
+};
+
+export const CompanyName = ({ companyId }: { companyId: string }) => {
+  const companyEntity = useCompany(companyId);
+  const company = useWatch(companyEntity);
+  return company?.name || "";
+};
+
+export const CompanyOption = ({
+  company: companyEntity,
+}: {
+  company: Company;
+}) => {
+  const { id, name } = useWatch(companyEntity);
+  return <option value={id}>{name}</option>;
+};

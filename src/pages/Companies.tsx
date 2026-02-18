@@ -1,6 +1,5 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { contactStorage } from "@/lib/storage";
 import {
   Card,
   CardContent,
@@ -11,7 +10,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Plus, Building2, MapPin, Users, Search } from "lucide-react";
-import { useAllCompanies } from "@/model/client.tsx";
+import { useAllCompanies, useAllContacts, useWatch } from "@/model/client.tsx";
+import { Company } from "@/model/verdant";
 
 export function Companies() {
   const companies = useAllCompanies();
@@ -29,10 +29,6 @@ export function Companies() {
       );
     });
   }, [companies, searchTerm]);
-
-  const getContactCount = (companyId: string) => {
-    return contactStorage.getByCompany(companyId).length;
-  };
 
   return (
     <div className="space-y-6">
@@ -67,49 +63,9 @@ export function Companies() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {filteredCompanies.map((company) => {
-          const contactCount = getContactCount(company.get("id"));
-          return (
-            <Link
-              key={company.get("id")}
-              to={`/companies/${company.get("id")}`}
-            >
-              <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full">
-                <CardHeader>
-                  <div className="flex items-start gap-3">
-                    <div className="rounded-lg bg-primary/10 p-2">
-                      <Building2 className="h-6 w-6 text-primary" />
-                    </div>
-                    <div className="flex-1">
-                      <CardTitle className="text-xl">
-                        {company.get("name")}
-                      </CardTitle>
-                      {company.get("industry") && (
-                        <CardDescription>
-                          {company.get("industry")}
-                        </CardDescription>
-                      )}
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-2">
-                  {company.get("address") && (
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <MapPin className="h-4 w-4" />
-                      <span className="truncate">{company.get("address")}</span>
-                    </div>
-                  )}
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Users className="h-4 w-4" />
-                    <span>
-                      {contactCount} contact{contactCount !== 1 ? "s" : ""}
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
-          );
-        })}
+        {filteredCompanies.map((company) => (
+          <CompanyCard key={company.get("id")} company={company} />
+        ))}
       </div>
 
       {filteredCompanies.length === 0 && (
@@ -122,3 +78,51 @@ export function Companies() {
     </div>
   );
 }
+
+export const CompanyCard = ({
+  company: companyEntity,
+}: {
+  company: Company;
+}) => {
+  const { id, name, industry, address } = useWatch(companyEntity);
+
+  const companyContacts = useAllContacts({
+    index: {
+      where: "companyId",
+      equals: id,
+    },
+  });
+
+  return (
+    <Link to={`/companies/${id}`}>
+      <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full">
+        <CardHeader>
+          <div className="flex items-start gap-3">
+            <div className="rounded-lg bg-primary/10 p-2">
+              <Building2 className="h-6 w-6 text-primary" />
+            </div>
+            <div className="flex-1">
+              <CardTitle className="text-xl">{name}</CardTitle>
+              {industry && <CardDescription>{industry}</CardDescription>}
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-2">
+          {address && (
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <MapPin className="h-4 w-4" />
+              <span className="truncate">{address}</span>
+            </div>
+          )}
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Users className="h-4 w-4" />
+            <span>
+              {companyContacts.length} contact
+              {companyContacts.length !== 1 ? "s" : ""}
+            </span>
+          </div>
+        </CardContent>
+      </Card>
+    </Link>
+  );
+};
