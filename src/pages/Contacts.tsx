@@ -1,7 +1,5 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { companyStorage } from "@/lib/storage";
-import type { Company } from "@/types";
 import {
   Card,
   CardContent,
@@ -12,11 +10,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Plus, Mail, Phone, Building2, Search } from "lucide-react";
-import { useAllContacts } from "@/model/client.tsx";
+import { useAllCompanies, useAllContacts } from "@/model/client.tsx";
 
 export function Contacts() {
   const contacts = useAllContacts();
-  const [companies] = useState<Company[]>(() => companyStorage.list());
+  const companies = useAllCompanies();
   const [searchTerm, setSearchTerm] = useState("");
   const [filterCompanyId, setFilterCompanyId] = useState<string>("");
 
@@ -43,8 +41,8 @@ export function Contacts() {
 
   const getCompanyName = (companyId?: string | null) => {
     if (!companyId) return null;
-    const company = companies.find((c) => c.id === companyId);
-    return company?.name;
+    const company = companies.find((c) => c.get("id") === companyId);
+    return company?.get("name");
   };
 
   return (
@@ -81,8 +79,8 @@ export function Contacts() {
         >
           <option value="">Toutes les entreprises</option>
           {companies.map((company) => (
-            <option key={company.id} value={company.id}>
-              {company.name}
+            <option key={company.get("id")} value={company.get("id")}>
+              {company.get("name")}
             </option>
           ))}
         </select>
