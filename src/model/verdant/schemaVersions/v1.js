@@ -17,13 +17,16 @@ var contacts = collection({
     phone: schema.fields.string({ nullable: true }),
     companyId: schema.fields.string({ nullable: true }),
     createdAt: schema.fields.string({
-      default: () => (/* @__PURE__ */ new Date()).toISOString()
-    })
-  }
+      default: () => /* @__PURE__ */ new Date().toISOString(),
+    }),
+  },
 });
 
 // src/model/companies.ts
-import { collection as collection2, schema as schema2 } from "@verdant-web/common";
+import {
+  collection as collection2,
+  schema as schema2,
+} from "@verdant-web/common";
 import { v4 as uuid2 } from "uuid";
 var companies = collection2({
   name: "company",
@@ -34,13 +37,16 @@ var companies = collection2({
     industry: schema2.fields.string({ nullable: true }),
     address: schema2.fields.string({ nullable: true }),
     createdAt: schema2.fields.string({
-      default: () => (/* @__PURE__ */ new Date()).toISOString()
-    })
-  }
+      default: () => /* @__PURE__ */ new Date().toISOString(),
+    }),
+  },
 });
 
 // src/model/notes.ts
-import { collection as collection3, schema as schema3 } from "@verdant-web/common";
+import {
+  collection as collection3,
+  schema as schema3,
+} from "@verdant-web/common";
 import { v4 as uuid3 } from "uuid";
 var notes = collection3({
   name: "note",
@@ -52,9 +58,9 @@ var notes = collection3({
     targetId: schema3.fields.string(),
     content: schema3.fields.string(),
     createdAt: schema3.fields.string({
-      default: () => (/* @__PURE__ */ new Date()).toISOString()
-    })
-  }
+      default: () => /* @__PURE__ */ new Date().toISOString(),
+    }),
+  },
 });
 
 // src/model/schema.ts
@@ -63,11 +69,8 @@ var schema4 = verdantSchema({
   collections: {
     companies,
     contacts,
-    notes
-  }
+    notes,
+  },
 });
 var schema_default = schema4;
-export {
-  schema_default as default,
-  schema4 as schema
-};
+export { schema_default as default, schema4 as schema };
