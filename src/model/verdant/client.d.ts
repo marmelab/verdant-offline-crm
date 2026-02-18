@@ -211,7 +211,33 @@ export type ContactSnapshot = {
 
 /** Index filters for Contact **/
 
-export type ContactFilter = never;
+export interface ContactCompanyIdSortFilter {
+  where: "companyId";
+  order: "asc" | "desc";
+}
+export interface ContactCompanyIdMatchFilter {
+  where: "companyId";
+  equals: string;
+  order?: "asc" | "desc";
+}
+export interface ContactCompanyIdRangeFilter {
+  where: "companyId";
+  gte?: string;
+  gt?: string;
+  lte?: string;
+  lt?: string;
+  order?: "asc" | "desc";
+}
+export interface ContactCompanyIdStartsWithFilter {
+  where: "companyId";
+  startsWith: string;
+  order?: "asc" | "desc";
+}
+export type ContactFilter =
+  | ContactCompanyIdSortFilter
+  | ContactCompanyIdMatchFilter
+  | ContactCompanyIdRangeFilter
+  | ContactCompanyIdStartsWithFilter;
 
 /** Generated types for Note */
 

@@ -15,4 +15,10 @@ export const contacts = collection({
       default: () => new Date().toISOString(),
     }),
   },
+  indexes: {
+    companyId: {
+      type: "string",
+      compute: (contact) => contact.companyId,
+    },
+  },
 });
