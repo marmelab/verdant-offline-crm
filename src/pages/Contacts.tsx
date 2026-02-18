@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { contactStorage, companyStorage } from "@/lib/storage";
-import type { Contact, Company } from "@/types";
+import { companyStorage } from "@/lib/storage";
+import type { Company } from "@/types";
 import {
   Card,
   CardContent,
@@ -12,9 +12,10 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Plus, Mail, Phone, Building2, Search } from "lucide-react";
+import { useAllContacts } from "@/model/client.tsx";
 
 export function Contacts() {
-  const [contacts] = useState<Contact[]>(() => contactStorage.list());
+  const contacts = useAllContacts();
   const [companies] = useState<Company[]>(() => companyStorage.list());
   const [searchTerm, setSearchTerm] = useState("");
   const [filterCompanyId, setFilterCompanyId] = useState<string>("");
@@ -23,18 +24,24 @@ export function Contacts() {
     return contacts.filter((contact) => {
       const matchesSearch =
         searchTerm === "" ||
-        contact.firstName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        contact.lastName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        contact.email.toLowerCase().includes(searchTerm.toLowerCase());
+        contact
+          .get("firstName")
+          .toLowerCase()
+          .includes(searchTerm.toLowerCase()) ||
+        contact
+          .get("lastName")
+          .toLowerCase()
+          .includes(searchTerm.toLowerCase()) ||
+        contact.getAll().email.toLowerCase().includes(searchTerm.toLowerCase());
 
       const matchesCompany =
-        filterCompanyId === "" || contact.companyId === filterCompanyId;
+        filterCompanyId === "" || contact.get("companyId") === filterCompanyId;
 
       return matchesSearch && matchesCompany;
     });
   }, [contacts, searchTerm, filterCompanyId]);
 
-  const getCompanyName = (companyId?: string) => {
+  const getCompanyName = (companyId?: string | null) => {
     if (!companyId) return null;
     const company = companies.find((c) => c.id === companyId);
     return company?.name;
@@ -88,28 +95,28 @@ export function Contacts() {
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {filteredContacts.map((contact) => (
-          <Link key={contact.id} to={`/contacts/${contact.id}`}>
+          <Link key={contact.get("id")} to={`/contacts/${contact.get("id")}`}>
             <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full">
               <CardHeader>
                 <CardTitle className="text-xl">
-                  {contact.firstName} {contact.lastName}
+                  {contact.get("firstName")} {contact.get("lastName")}
                 </CardTitle>
-                {contact.companyId && (
+                {contact.get("companyId") && (
                   <CardDescription className="flex items-center gap-1">
                     <Building2 className="h-3 w-3" />
-                    {getCompanyName(contact.companyId)}
+                    {getCompanyName(contact.get("companyId"))}
                   </CardDescription>
                 )}
               </CardHeader>
               <CardContent className="space-y-2">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Mail className="h-4 w-4" />
-                  <span className="truncate">{contact.email}</span>
+                  <span className="truncate">{contact.get("email")}</span>
                 </div>
-                {contact.phone && (
+                {contact.get("phone") && (
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <Phone className="h-4 w-4" />
-                    <span>{contact.phone}</span>
+                    <span>{contact.get("phone")}</span>
                   </div>
                 )}
               </CardContent>
