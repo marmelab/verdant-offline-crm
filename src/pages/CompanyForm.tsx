@@ -17,7 +17,7 @@ import { ArrowLeft } from "lucide-react";
 export function CompanyForm() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const isEdit = id !== "new";
+  const isEdit = !!id;
 
   const [formData, setFormData] = useState({
     name: "",

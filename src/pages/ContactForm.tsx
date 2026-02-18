@@ -16,7 +16,7 @@ import { useAllCompanies, useClient, useContact } from "@/model/client.tsx";
 export function ContactForm() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const isEdit = id !== "new";
+  const isEdit = !!id;
 
   const client = useClient();
   const companies = useAllCompanies();

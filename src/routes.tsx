@@ -26,6 +26,10 @@ export const router = createBrowserRouter([
         element: <ContactDetail />,
       },
       {
+        path: "contacts/new",
+        element: <ContactForm />,
+      },
+      {
         path: "contacts/:id/edit",
         element: <ContactForm />,
       },
@@ -36,6 +40,10 @@ export const router = createBrowserRouter([
       {
         path: "companies/:id",
         element: <CompanyDetail />,
+      },
+      {
+        path: "companies/new",
+        element: <CompanyForm />,
       },
       {
         path: "companies/:id/edit",
