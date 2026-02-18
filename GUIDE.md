@@ -22,6 +22,7 @@ L'application sera disponible sur `http://localhost:5173` (ou un autre port si c
 ### Page d'accueil
 
 La page d'accueil affiche :
+
 - Le nombre total de contacts
 - Le nombre total d'entreprises
 - Le nombre total de notes
@@ -44,12 +45,14 @@ La page d'accueil affiche :
 #### Rechercher des contacts
 
 Sur la page des contacts, vous pouvez :
+
 - Utiliser la barre de recherche pour filtrer par nom ou email
 - Filtrer par entreprise via le menu déroulant
 
 #### Voir les détails d'un contact
 
 Cliquez sur une carte de contact pour voir :
+
 - Les informations complètes
 - L'entreprise associée (avec lien cliquable)
 - Les notes liées au contact
@@ -84,6 +87,7 @@ Cliquez sur une carte de contact pour voir :
 #### Voir les détails d'une entreprise
 
 Sur la page d'une entreprise, vous verrez :
+
 - Les informations de l'entreprise
 - La liste des contacts associés (cliquables)
 - Les notes liées à l'entreprise
@@ -93,12 +97,14 @@ Sur la page d'une entreprise, vous verrez :
 Même processus que pour les contacts.
 
 ⚠️ **Attention** : Supprimer une entreprise :
+
 - Supprime toutes les notes associées
 - Retire la référence de l'entreprise sur tous les contacts liés (les contacts ne sont pas supprimés)
 
 ### Gestion des notes
 
 Les notes peuvent être ajoutées sur :
+
 - Les fiches de contacts
 - Les fiches d'entreprises
 
@@ -120,6 +126,7 @@ Les notes peuvent être ajoutées sur :
 ### Stockage local
 
 Toutes les données sont stockées dans le `localStorage` du navigateur :
+
 - Les données persistent entre les sessions
 - Les données sont propres à ce navigateur
 - Pas de synchronisation entre appareils
@@ -139,9 +146,9 @@ Pour créer une sauvegarde manuelle :
 ```javascript
 // Dans la console du navigateur
 const backup = {
-  contacts: localStorage.getItem('crm_contacts'),
-  companies: localStorage.getItem('crm_companies'),
-  notes: localStorage.getItem('crm_notes')
+  contacts: localStorage.getItem("crm_contacts"),
+  companies: localStorage.getItem("crm_companies"),
+  notes: localStorage.getItem("crm_notes"),
 };
 console.log(JSON.stringify(backup));
 // Copiez le résultat et sauvegardez-le dans un fichier
@@ -166,8 +173,8 @@ localStorage.setItem('crm_notes', backup.notes);
 
 ```css
 :root {
-  --primary: 221.2 83.2% 53.3%;  /* Couleur principale */
-  --secondary: 210 40% 96.1%;    /* Couleur secondaire */
+  --primary: 221.2 83.2% 53.3%; /* Couleur principale */
+  --secondary: 210 40% 96.1%; /* Couleur secondaire */
   /* ... autres variables ... */
 }
 ```

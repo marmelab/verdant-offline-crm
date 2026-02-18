@@ -15,6 +15,7 @@ Un CRM (Customer Relationship Management) basique et moderne fonctionnant entiè
 ## 📋 Modèle de données
 
 ### Contact
+
 - Prénom et nom
 - Email (requis)
 - Téléphone (optionnel)
@@ -22,6 +23,7 @@ Un CRM (Customer Relationship Management) basique et moderne fonctionnant entiè
 - Notes liées
 
 ### Entreprise
+
 - Nom
 - Secteur d'activité (optionnel)
 - Adresse (optionnel)
@@ -29,6 +31,7 @@ Un CRM (Customer Relationship Management) basique et moderne fonctionnant entiè
 - Notes liées
 
 ### Note
+
 - Cible (contact ou entreprise)
 - Contenu
 - Date de création
@@ -106,6 +109,7 @@ offline-crm/
 ## 💾 Stockage des données
 
 Toutes les données sont stockées dans le `localStorage` de votre navigateur sous les clés suivantes :
+
 - `crm_contacts` : Liste des contacts
 - `crm_companies` : Liste des entreprises
 - `crm_notes` : Liste des notes
@@ -119,14 +123,17 @@ Les couleurs et le thème peuvent être personnalisés dans `src/index.css` et `
 ## 📝 Données de démonstration
 
 Au premier lancement, l'application charge automatiquement des données de démonstration :
+
 - 3 entreprises
 - 8 contacts
 - 5 notes
 
 Pour réinitialiser les données, ouvrez la console du navigateur et tapez :
+
 ```javascript
-localStorage.clear()
+localStorage.clear();
 ```
+
 Puis rechargez la page.
 
 ## 🔮 Améliorations futures

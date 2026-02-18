@@ -78,11 +78,13 @@ pnpm lint
 ## ✨ Fonctionnalités implémentées
 
 ### 📊 Dashboard (Page d'accueil)
+
 - Statistiques en temps réel (nombre de contacts, entreprises, notes)
 - Actions rapides (créer contact/entreprise)
 - Design moderne avec cartes colorées
 
 ### 👥 Gestion des contacts
+
 - **Liste des contacts** avec recherche et filtrage par entreprise
 - **Création de contacts** avec validation des champs
 - **Modification de contacts** avec formulaire pré-rempli
@@ -91,6 +93,7 @@ pnpm lint
 - **Association à une entreprise** (optionnelle)
 
 ### 🏢 Gestion des entreprises
+
 - **Liste des entreprises** avec recherche
 - **Création d'entreprises** avec secteur et adresse
 - **Modification d'entreprises**
@@ -99,6 +102,7 @@ pnpm lint
 - **Compteur de contacts** par entreprise
 
 ### 📝 Gestion des notes
+
 - **Notes polymorphes** (sur contacts ET entreprises)
 - **Ajout de notes** via modal/dialog
 - **Suppression de notes** avec confirmation
@@ -106,6 +110,7 @@ pnpm lint
 - **Interface intuitive** directement sur les fiches
 
 ### 🎨 Interface utilisateur
+
 - **Design moderne** avec shadcn/ui
 - **Thème clair** avec variables CSS personnalisables
 - **Navigation fluide** avec React Router v7
@@ -114,6 +119,7 @@ pnpm lint
 - **Animations** et transitions douces
 
 ### 💾 Stockage
+
 - **localStorage** pour persistance offline
 - **API abstraite** facile à remplacer (IndexedDB future)
 - **Seed automatique** au premier lancement
@@ -121,16 +127,16 @@ pnpm lint
 
 ## 📦 Technologies utilisées
 
-| Catégorie | Technologie | Version |
-|-----------|-------------|---------|
-| Framework | React | 19.2.4 |
-| Langage | TypeScript | 5.8.3 |
-| Routing | React Router | 7.13.0 |
-| Build Tool | Vite | 7.3.1 |
-| Styling | Tailwind CSS | 3.4.19 |
-| UI Components | shadcn/ui | Latest |
-| Icons | Lucide React | 0.468.0 |
-| Package Manager | pnpm | 10.28.2 |
+| Catégorie       | Technologie  | Version |
+| --------------- | ------------ | ------- |
+| Framework       | React        | 19.2.4  |
+| Langage         | TypeScript   | 5.8.3   |
+| Routing         | React Router | 7.13.0  |
+| Build Tool      | Vite         | 7.3.1   |
+| Styling         | Tailwind CSS | 3.4.19  |
+| UI Components   | shadcn/ui    | Latest  |
+| Icons           | Lucide React | 0.468.0 |
+| Package Manager | pnpm         | 10.28.2 |
 
 ## 🧪 Tests effectués
 
@@ -144,6 +150,7 @@ pnpm lint
 ## 📝 Modèle de données
 
 ### Contact
+
 ```typescript
 interface Contact {
   id: string;
@@ -157,6 +164,7 @@ interface Contact {
 ```
 
 ### Company
+
 ```typescript
 interface Company {
   id: string;
@@ -168,10 +176,11 @@ interface Company {
 ```
 
 ### Note
+
 ```typescript
 interface Note {
   id: string;
-  targetType: 'contact' | 'company';
+  targetType: "contact" | "company";
   targetId: string;
   content: string;
   createdAt: string;
