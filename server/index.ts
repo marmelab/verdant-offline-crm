@@ -65,7 +65,7 @@ const app = new Hono()
     // issue a token.
     const library = ctx.req.param("libraryId");
 
-    const user = "test123"; // your own session / auth logic here
+    const user = ctx.req.query("userId") ?? "anonymous"; // your own session / auth logic here
 
     // remember to check that the user is allowed to sync
     // to this library

@@ -7,7 +7,11 @@ import { cliSync } from "@verdant-web/store";
 export const client = new Client({
   namespace: "crm",
   migrations,
-  sync: cliSync("test", { port: 3000 }),
+  sync: {
+    ...cliSync("test", { port: 3000 }),
+    useBroadcastChannel: true,
+    pullInterval: 5000,
+  },
 });
 client.sync.setMode("realtime");
 client.sync.start();
