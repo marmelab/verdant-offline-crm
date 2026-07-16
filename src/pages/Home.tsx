@@ -123,10 +123,6 @@ export function Home() {
               Cette application CRM fonctionne entièrement hors ligne en
               utilisant le stockage local de votre navigateur.
             </p>
-            <p className="text-muted-foreground">
-              Toutes vos données sont stockées localement et ne quittent jamais
-              votre appareil.
-            </p>
           </CardContent>
         </Card>
       </div>
